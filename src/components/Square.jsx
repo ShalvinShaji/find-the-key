@@ -43,11 +43,11 @@ const Square = ({ id, isDisabled, isFound, showKey, onClick, gameState, showId }
       whileTap={!isDisabled && gameState === 'PLAYING' ? { scale: 0.95 } : {}}
       animate={clicked && !isFound && !isDisabled ? { backgroundColor: ["#fca5a5", "#f5f5f5"] } : {}} // Flash red
       className={`
-        w-10 h-10 sm:w-12 sm:h-12 
+        w-7 h-7 sm:w-10 sm:h-10 md:w-12 md:h-12
         border ${borderClass} 
         ${bgClass} ${cursorClass}
         flex items-center justify-center
-        text-xs sm:text-sm font-medium text-neutral-400 select-none
+        text-[10px] sm:text-xs md:text-sm font-medium text-neutral-400 select-none
         transition-colors duration-200
       `}
       onClick={handleClick}

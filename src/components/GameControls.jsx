@@ -1,8 +1,8 @@
 import React from 'react';
 
-const GameControls = ({ movesLeft, gameState, onReset, onRestart }) => {
+const GameControls = ({ movesLeft, gameState, onReset, onRestart, onToggleReveal, isKeyRevealed }) => {
   return (
-    <div className="bg-white p-6 rounded-2xl shadow-xl w-full lg:w-80 border border-neutral-200 flex flex-col gap-6">
+    <div className="bg-white p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-xl w-full lg:w-80 border border-neutral-200 flex flex-col gap-4 sm:gap-6">
       
       {/* Moves Counter */}
       <div className="bg-neutral-50 p-4 rounded-xl border border-neutral-100 text-center">
@@ -41,6 +41,14 @@ const GameControls = ({ movesLeft, gameState, onReset, onRestart }) => {
           className="w-full bg-white border border-neutral-200 text-neutral-600 hover:bg-neutral-50 py-3 rounded-lg font-medium transition-all"
         >
           New Game (Re-hide Key)
+        </button>
+
+        <button 
+          onClick={onToggleReveal}
+          disabled={gameState === 'SETUP'}
+          className="w-full bg-white border border-neutral-200 text-neutral-600 hover:bg-neutral-50 disabled:opacity-50 disabled:cursor-not-allowed py-3 rounded-lg font-medium transition-all"
+        >
+          {isKeyRevealed ? 'Hide Key Position' : 'Coordinator: Peek Key Position'}
         </button>
       </div>
 
